@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seeding Data Menu - IndoWarung</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <style>
+        body { font-family: 'Poppins', sans-serif; padding: 40px; }
+    </style>
+</head>
+<body class="bg-gray-50">
+
+    <div class="max-w-2xl mx-auto bg-white rounded-3xl shadow-xl p-10">
+        <h1 class="text-3xl font-bold text-center mb-8">🚀 Seeding Data Menu ke Firebase</h1>
+        
+        <button onclick="seedData()" 
+                class="w-full bg-orange-600 hover:bg-orange-700 text-white py-6 rounded-3xl text-xl font-semibold mb-6">
+            MULAI SEEDING DATA MENU
+        </button>
+
+        <div id="status" class="text-center text-lg font-medium"></div>
+    </div>
+
+    <script>
+        const menuList = [
+            {id:1, name:"Indomie Telor", price:10000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?indomie", stock: 25},
+            {id:2, name:"Indomie Tante", price:7000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?noodles", stock: 18},
+            {id:3, name:"Mie Dok Dok", price:11000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?friednoodles", stock: 12},
+            {id:4, name:"Mie Tektek", price:13000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?spicyfood", stock: 15},
+            {id:5, name:"Nasi Magelangan", price:11000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?nasi", stock: 20},
+            {id:6, name:"Nasi Goreng", price:11000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?friedrice", stock: 30},
+            {id:7, name:"Nasi Goreng Jadul", price:13000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?friedrice", stock: 22},
+            {id:8, name:"Nasi Omlet", price:10000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?egg", stock: 17},
+            {id:9, name:"Nasi Oseng Ati Ampela", price:13000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?chicken", stock: 14},
+            {id:10, name:"Nasi Telor", price:9000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?egg", stock: 25},
+            {id:11, name:"Nasi Telor Sarden", price:13000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?sarden", stock: 10},
+            {id:12, name:"Nasi Telor Crispy", price:10000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?crispy", stock: 16},
+            {id:13, name:"Nasi Ayam Penyet", price:13000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?ayam", stock: 19},
+            {id:14, name:"Nasi Orak Arik Ayam", price:12000, category:"makanan", img:"https://source.unsplash.com/random/400x300/?chicken", stock: 13},
+            {id:15, name:"Es Teh Manis", price:5000, category:"minuman", img:"https://source.unsplash.com/random/400x300/?teh", stock: 40},
+            {id:16, name:"Es Jeruk", price:7000, category:"minuman", img:"https://source.unsplash.com/random/400x300/?orange", stock: 35},
+            {id:17, name:"Air Mineral", price:4000, category:"minuman", img:"https://source.unsplash.com/random/400x300/?water", stock: 50},
+            {id:18, name:"Sosis", price:2000, category:"topping", img:"https://source.unsplash.com/random/400x300/?sausage", stock: 45},
+            {id:19, name:"Suwir Ayam", price:3000, category:"topping", img:"https://source.unsplash.com/random/400x300/?chicken", stock: 30},
+            {id:20, name:"Ati Ampela", price:3000, category:"topping", img:"https://source.unsplash.com/random/400x300/?chicken", stock: 25},
+            {id:21, name:"Bakso", price:2000, category:"topping", img:"https://source.unsplash.com/random/400x300/?meatball", stock: 40},
+            {id:22, name:"Telur", price:3000, category:"topping", img:"https://source.unsplash.com/random/400x300/?egg", stock: 60},
+            {id:23, name:"Tempe Goreng", price:1000, category:"topping", img:"https://source.unsplash.com/random/400x300/?tempeh", stock: 70},
+            {id:24, name:"Tahu Goreng", price:1000, category:"topping", img:"https://source.unsplash.com/random/400x300/?tofu", stock: 65},
+        ];
+
+        async function seedData() {
+            const statusEl = document.getElementById('status');
+            statusEl.innerHTML = `<span class="text-orange-600">Sedang memasukkan data menu...</span>`;
+
+            try {
+                for (let item of menuList) {
+                    await db.ref('menu/' + item.id).set({
+                        name: item.name,
+                        price: item.price,
+                        category: item.category,
+                        img: item.img,
+                        stock: item.stock
+                    });
+                }
+                statusEl.innerHTML = `<span class="text-green-600 font-bold">✅ Berhasil! Semua menu telah dimasukkan ke Firebase.</span>`;
+            } catch (error) {
+                statusEl.innerHTML = `<span class="text-red-600">❌ Gagal: ${error.message}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>

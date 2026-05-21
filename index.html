@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IndoWarung</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body{
+font-family:'Poppins',sans-serif;
+overflow:hidden;
+}
+
+.glass{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,.2);
+}
+
+.bubble{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,.15);
+animation:naik linear infinite;
+}
+
+@keyframes naik{
+
+0%{
+transform:translateY(100vh);
+opacity:0;
+}
+
+20%{
+opacity:1;
+}
+
+100%{
+transform:translateY(-120vh);
+opacity:0;
+}
+
+}
+
+.logoGlow{
+
+animation:logo 2s infinite alternate;
+
+}
+
+@keyframes logo{
+
+from{
+transform:scale(1);
+box-shadow:0 0 10px white;
+}
+
+to{
+transform:scale(1.08);
+box-shadow:0 0 40px white;
+}
+
+}
+
+.fade{
+animation:fade .8s;
+}
+
+@keyframes fade{
+
+from{
+opacity:0;
+transform:translateY(30px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+</style>
+
+</head>
+
+<body class="bg-gradient-to-br from-orange-500 via-orange-600 to-red-500 min-h-screen flex items-center justify-center relative">
+
+
+<div id="bubbles"></div>
+
+
+<div class="glass p-8 rounded-[40px] max-w-md w-[95%] text-center text-white shadow-2xl z-10 fade">
+
+<div class="flex justify-center">
+
+<div class="logoGlow bg-white text-7xl rounded-[35px] h-32 w-32 flex items-center justify-center">
+
+🍜
+
+</div>
+
+</div>
+
+
+<h1 class="text-6xl font-bold mt-6">
+
+IndoWarung
+
+</h1>
+
+<p class="text-orange-100 mt-2">
+
+Warung Indomie Purwokerto
+
+</p>
+
+
+<div class="flex justify-center gap-3 mt-5 flex-wrap">
+
+<div class="bg-white/20 px-4 py-2 rounded-full text-sm">
+
+⭐ 4.9 Rating
+
+</div>
+
+<div class="bg-green-500 px-4 py-2 rounded-full text-sm">
+
+🟢 Buka
+
+</div>
+
+<div class="bg-white/20 px-4 py-2 rounded-full text-sm">
+
+⏰ 09:00-23:00
+
+</div>
+
+</div>
+
+
+<div class="grid grid-cols-3 gap-3 mt-7">
+
+<div class="bg-white/10 rounded-3xl p-3">
+
+🔥
+<p class="text-xs mt-2">
+Promo
+</p>
+
+</div>
+
+
+<div class="bg-white/10 rounded-3xl p-3">
+
+⚡
+<p class="text-xs mt-2">
+Cepat
+</p>
+
+</div>
+
+
+<div class="bg-white/10 rounded-3xl p-3">
+
+🍽️
+<p class="text-xs mt-2">
+Fresh
+</p>
+
+</div>
+
+</div>
+
+
+
+<div class="space-y-4 mt-8">
+
+<button
+onclick="goToBuyer()"
+class="w-full bg-white text-orange-600 py-5 rounded-3xl text-xl font-bold shadow-lg hover:scale-105 duration-300">
+
+👤 Masuk Sebagai Pembeli
+
+</button>
+
+
+<button
+onclick="goToAdmin()"
+class="w-full bg-black/20 border border-white/40 py-5 rounded-3xl text-xl font-bold hover:bg-white/20 duration-300">
+
+⚙️ Masuk Sebagai Admin
+
+</button>
+
+</div>
+
+
+<div class="mt-8 text-sm text-white/70">
+
+Password admin:
+
+<span class="font-bold">
+
+admin123
+
+</span>
+
+</div>
+
+</div>
+
+
+
+<div class="absolute bottom-6 text-white/60 text-sm">
+
+© IndoWarung 2026
+
+</div>
+
+
+
+<script>
+
+function goToBuyer(){
+
+window.location.href=
+"pembeli.html"
+
+}
+
+function goToAdmin(){
+
+let pw=prompt(
+"Masukkan Password:"
+)
+
+if(
+pw==="admin123"
+){
+
+window.location.href=
+"admin.html"
+
+}
+
+else{
+
+alert(
+"Password salah"
+)
+
+}
+
+}
+
+
+
+function bubble(){
+
+let b=
+document.createElement(
+"div"
+)
+
+b.className=
+"bubble"
+
+let ukuran=
+Math.random()*80+30
+
+b.style.width=
+ukuran+"px"
+
+b.style.height=
+ukuran+"px"
+
+b.style.left=
+Math.random()*100+"vw"
+
+b.style.animationDuration=
+Math.random()*15+10+"s"
+
+document.body.appendChild(b)
+
+setTimeout(()=>{
+
+b.remove()
+
+},25000)
+
+}
+
+
+
+for(
+
+let i=0;
+
+i<25;
+
+i++
+
+){
+
+setTimeout(
+
+bubble,
+
+i*250
+
+)
+
+}
+
+</script>
+
+</body>
+</html>
